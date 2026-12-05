@@ -91,7 +91,7 @@ export function Skills() {
 const Mini = ({ id }: { id: string }) => (
   <div aria-label="Illustrative UI" role="img" className="card h-full w-full overflow-hidden bg-[#fafafa] p-4 text-[10px]">
     <div className="mb-3 flex gap-1"><i className="h-2 w-2 rounded-full bg-[var(--faint)]" /><i className="h-2 w-2 rounded-full bg-[var(--soft)]" /><i className="h-2 w-2 rounded-full bg-[var(--soft)]" /></div>
-    {id === "wildlife" ? (<div className="relative h-[70%] rounded-xl bg-[var(--soft)]">{[[20, 30], [55, 55], [70, 25], [35, 70]].map(([x, y], i) => <i key={i} className="absolute h-6 w-6 rounded-full bg-[var(--ink)]/70" style={{ left: `${x}%`, top: `${y}%` }} />)}<span className="absolute bottom-2 left-2 rounded-full bg-white px-2 py-1">Risk: predicted</span></div>)
+    {id === "wildlife" ? (<div className="grid h-[78%] grid-rows-[minmax(0,1fr)_68px] gap-2"><div className="relative overflow-hidden rounded-xl border border-[var(--line)] bg-[#08343d]">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/projects/wildlife-dashboard.png" alt="Wildlife safety system dashboard" className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-105" /><div className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2 py-1 text-[9px] font-semibold text-[var(--ink)]">AI risk prediction</div></div><div className="grid grid-cols-3 gap-2 text-center"><div className="grid place-items-center rounded-lg bg-[var(--soft)]"><b className="text-sm">99.7%</b><span className="text-[8px] text-[var(--mute)]">Test accuracy</span></div><div className="grid place-items-center rounded-lg bg-[var(--soft)]"><b className="text-sm">7-day</b><span className="text-[8px] text-[var(--mute)]">Risk forecast</span></div><div className="grid place-items-center rounded-lg bg-[var(--soft)]"><b className="text-sm">24/7</b><span className="text-[8px] text-[var(--mute)]">Early warning</span></div></div></div>)
       : (<div className="grid gap-2"><div className="rounded-lg bg-white p-3 shadow-[inset_0_0_0_1px_var(--line)]">Username</div><div className="rounded-lg bg-white p-3 shadow-[inset_0_0_0_1px_var(--line)]">Password</div><div className="rounded-full bg-[var(--ink)] p-3 text-center text-white">Login</div></div>)}
     <p className="mt-3 text-center text-[var(--mute)]">Illustrative UI</p>
   </div>);
@@ -100,16 +100,16 @@ export function Work() {
   return (
     <section id="work" className="sec"><div className="wrap">
       <Head n="03" label="Selected work" em="built.">Things I’ve</Head>
-      <div className="flex flex-col gap-3 lg:h-[min(78svh,600px)] lg:flex-row">
+      <div className="flex flex-col gap-3 lg:min-h-[560px] lg:flex-row">
         {PROJECTS.map((p, i) => { const o = open === i; return (
           <article key={p.id} tabIndex={0} aria-expanded={o} onMouseEnter={() => setOpen(i)} onFocus={() => setOpen(i)} onClick={() => setOpen(i)}
             className="card relative overflow-hidden transition-[flex] duration-[900ms] [transition-timing-function:var(--ease)]" style={{ flex: o ? 8 : 1 }}>
             {!o && <div className="flex h-16 items-center gap-4 px-6 lg:h-full lg:flex-col lg:py-6"><span className="font-[var(--font-mono)] text-xs">{p.index}</span><span className="font-semibold lg:[writing-mode:vertical-rl]">{p.title}</span><span aria-hidden className="ml-auto text-2xl transition-transform hover:rotate-90 lg:ml-0 lg:mt-auto">+</span></div>}
-            {o && <div className="grid h-full gap-6 p-6 md:grid-cols-[1.2fr_1fr] md:p-10">
+            {o && <div className="grid min-h-full gap-6 p-6 md:grid-cols-[1.2fr_1fr] md:p-10">
               <div className="flex flex-col"><p className="tag">{p.index} — {p.kicker}</p><h3 className="text-3xl font-bold tracking-[-.04em] md:text-5xl">{p.title}</h3><p className="mt-3 text-[var(--ink-2)]">{p.description}</p>
                 <ul className="mt-5 grid gap-x-6 gap-y-1.5 text-sm text-[var(--ink-2)] sm:grid-cols-2">{p.features.map(f => <li key={f}>— {f}</li>)}</ul>
                 <div className="mt-5 flex flex-wrap gap-2">{p.tech.map(t => { const s = SKILLS.find(k => k.name === t); return <span key={t} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs shadow-[inset_0_0_0_1px_var(--line)]"><TechLogo logo={s?.logo} name={t} size={14} />{t}</span>; })}</div>
-                {p.github && <a className="btn btn-p mt-auto self-start" href={p.github} target="_blank" rel="noreferrer">View on GitHub ↗</a>}</div>
+                {p.link && <a className="project-link mt-8 self-start" href={p.link} target="_blank" rel="noreferrer"><span>{p.linkLabel}</span><span className="project-link-icon" aria-hidden><svg viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="M5 11 11 5M5.5 5H11v5.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span></a>}</div>
               <div className="hidden min-h-[240px] md:block [animation:wipe_1s_var(--ease)]"><Mini id={p.id} /></div>
             </div>}
           </article>); })}

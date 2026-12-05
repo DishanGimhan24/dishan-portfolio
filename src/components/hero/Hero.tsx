@@ -19,7 +19,7 @@ export default function Hero() {
     <section ref={sec} id="top" aria-label="Intro" className="relative flex min-h-svh flex-col items-center justify-end overflow-hidden pt-24">
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-[18%] -translate-x-1/2 select-none whitespace-nowrap font-bold uppercase leading-none tracking-[-.05em]" style={{ fontSize: "clamp(90px,24vw,360px)", color: "transparent", WebkitTextStroke: "1.5px rgba(13,13,13,.14)" }}>{PROFILE.first}</div>
       <div className="wrap relative z-10 mb-[-2vh] w-full text-center">
-        <h1 className="font-bold leading-none tracking-[-.045em]" style={{ fontSize: "clamp(36px,6.5vw,88px)" }}>{PROFILE.role.replace(/ Web Developer$/, "")} <em className="serif">Web Developer.</em></h1>
+        <h1 className="font-bold leading-none tracking-[-.045em]" style={{ fontSize: "clamp(36px,6.5vw,88px)" }}>{PROFILE.role}</h1>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button className="btn btn-p" onClick={() => scrollToTarget("work")}>Explore work</button>
           <button className="btn btn-s" onClick={() => scrollToTarget("contact")}>Let’s talk</button>

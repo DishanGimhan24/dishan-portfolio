@@ -1,11 +1,11 @@
 // Single source of truth. Every value comes from the résumé.
 export const PROFILE = {
   name: "Dishan Gimhan", first: "Dishan", initials: "DG",
-  role: "Full Stack Web Developer", title: "Software Engineer | Full Stack Web Developer",
+  role: "Software Engineer | Full Stack Engineer", title: "Software Engineer | Full Stack Engineer",
   email: "kdgimhan@gmail.com", phone: "+94 763412162", phoneHref: "tel:+94763412162",
   location: "Colombo, Sri Lanka",
-  summary: "Software Engineer and BSc (Hons) Information Technology graduate (2026) with experience building fullstack web applications, POS systems, and e-commerce platforms. Reduced average page load time by 40% using Next.js SSR, Redis, and CloudFront, and delivered real-time features with WebSockets. Skilled in React, Next.js, Node.js, NestJS, RESTful and backend APIs, AWS, and DevOps.",
-  extra: "Currently a Software Engineer at The Web Sushi Pvt Ltd, leading a small development team.",
+  summary: "Hi, I’m Dishan Gimhan a Software Engineer and BSc (Hons) Information Technology graduate from SLIIT, based in Colombo, Sri Lanka. I turn operational challenges into fast, reliable digital products, from POS systems and online stores to custom business portals.",
+  extra: "I use Docker, CI/CD pipelines, and AWS cloud infrastructure alongside AI-driven workflows to ship secure, scalable applications reliably.",
   github: "https://github.com/DishanGimhan24", linkedin: "https://linkedin.com/in/dishangimhan",
   resume: "/resume.pdf", languages: "English – Fluent · Sinhala – Fluent",
   university: "Sri Lanka Institute of Information Technology (SLIIT)", degree: "BSc (Honours) in Information Technology",
@@ -22,18 +22,18 @@ export const SKILLS: Skill[] = [
   ...S("Backend",[["Node.js","No","nodejs"],["NestJS","Ne","nestjs"],["Express.js","Ex","express"],["RESTful APIs","Rs"],["WebSockets","Ws"],["JWT","Jw"],["OAuth","Oa"],["RBAC","Rb"]]),
   ...S("Databases",[["MySQL","My","mysql"],["PostgreSQL","Pg","postgresql"],["MongoDB","Mo","mongodb"],["Redis","Rd","redis"]]),
   ...S("Cloud & DevOps",[["AWS","Aw","amazonwebservices"],["Nginx","Ng","nginx"],["Linux","Li","linux"],["Docker","Do","docker"],["Cloudflare","Cf","cloudflare"],["Git","Gi","git"],["Bitbucket","Bb","bitbucket"],["CI/CD","Ci"]]),
-  ...S("Machine learning",[["XGBoost","Xg"],["scikit-learn","Sk","scikitlearn"],["Pandas","Pa","pandas"],["FastAPI","Fa","fastapi"]]),
+  ...S("Machine learning",[["XGBoost","Xg"],["TensorFlow","Tf"],["Keras","Ke"],["LSTM","Ls"],["scikit-learn","Sk","scikitlearn"],["Pandas","Pa","pandas"],["GeoPandas","Gp"],["FastAPI","Fa","fastapi"]]),
   ...S("Tools",[["Postman","Po","postman"],["VS Code","Vs","vscode"],["GitHub","Gh","github"],["Figma","Fi","figma"],["WordPress","Wp","wordpress"],["Claude Code","Cc"],["Cursor","Cu"],["Codex","Cx"]]),
 ];
 export const PROJECTS = [
-  { id:"wildlife", index:"01", title:"Wildlife Conflict Prediction", kicker:"Academic project · Machine learning",
-    description:"AI-Driven Wildlife Conflict Prediction Framework using a Machine Learning Pipeline.",
-    features:["Predictive models forecasting human-wildlife conflicts","Vehicle collision risk assessment","Geospatial clustering of active wildlife corridors","Data preparation workflows","Production-ready REST APIs with FastAPI","Real-time risk predictions for a frontend","Dockerised training and inference pipelines"],
-    tech:["Python","XGBoost","scikit-learn","Pandas","FastAPI","Docker"], github:"" },
+  { id:"wildlife", index:"01", title:"Wildlife Conflict Prediction", kicker:"Academic project · AI & conservation",
+    description:"An AI-powered early-warning platform that predicts human-wildlife conflict risks and helps officers protect communities and wildlife across Sri Lanka.",
+    features:["XGBoost conflict prediction","LSTM risk forecasting","99.7% test-set accuracy","Vehicle collision and geospatial risk assessment","Community reporting and wildlife officer workflows","Feature importance and performance visualisations","FastAPI prediction services with Dockerised ML pipelines"],
+    tech:["Python","XGBoost","TensorFlow","Keras","LSTM","scikit-learn","Pandas","GeoPandas","FastAPI","Docker","React"], link:"https://wildlifeconflictframework.vercel.app/index.html", linkLabel:"View live website" },
   { id:"gaming", index:"02", title:"Online Gaming System", kicker:"Academic project · Java web",
     description:"A secure, user-friendly gaming registration platform.",
     features:["User registration","Login","Profile management"],
-    tech:["Java","MySQL","HTML"], github:"https://github.com/DishanGimhan24/JavaProject" },
+    tech:["Java","MySQL","HTML"], link:"https://github.com/DishanGimhan24/JavaProject", linkLabel:"View on GitHub" },
 ];
 export const HIGHLIGHTS = [
   { n:"40", unit:"%", label:"Faster page loads", detail:"Next.js SSR, TanStack Query/SWR, Redis caching and AWS CloudFront.", logo:"nextjs" },
