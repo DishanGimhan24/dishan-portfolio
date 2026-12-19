@@ -33,7 +33,7 @@ function IdCard() {
             <div aria-hidden className="absolute bottom-3 left-6 right-6 flex items-end justify-between"><div className="flex h-7 items-end gap-[2px]">{Array.from({ length: 34 }, (_, i) => <i key={i} className="block bg-[var(--ink)]" style={{ width: i % 3 ? 1.5 : 3, height: 14 + ((i * 7) % 14) }} />)}</div><div className="h-8 w-8 rounded-full bg-[conic-gradient(#ddd,#999,#eee,#aaa,#ddd)]" /></div>
           </div>
           <div className="card absolute inset-0 flex flex-col justify-between p-7 [backface-visibility:hidden] [transform:rotateY(180deg)]">
-            <div><p className="tag">What I am</p><ul className="grid gap-2 text-sm text-[var(--ink-2)]"><li>{PROFILE.role}</li><li>BSc (Hons) IT, SLIIT, class of 2026</li><li>Cut page load time by 40%</li><li>Projects: Wildlife Conflict Prediction · Online Gaming System</li><li>{PROFILE.languages}</li></ul></div>
+            <div><p className="tag">What I am</p><ul className="grid gap-2 text-sm text-[var(--ink-2)]"><li>{PROFILE.role}</li><li>BSc (Hons) IT, SLIIT, class of 2026</li><li>Cut page load time by 40%</li><li>Projects: {PROJECTS.map(p => p.title).join(" · ")}</li><li>{PROFILE.languages}</li></ul></div>
             <p className="font-[var(--font-serif)] text-2xl italic">{PROFILE.name}<span className="mt-1 block font-[var(--font-mono)] text-[10px] not-italic text-[var(--mute)]">If found, say hello · {PROFILE.email}</span></p>
           </div>
         </button>
@@ -88,32 +88,115 @@ export function Skills() {
 }
 
 /* ---------- Work: accordion ---------- */
-const Mini = ({ id }: { id: string }) => (
-  <div aria-label="Illustrative UI" role="img" className="card h-full w-full overflow-hidden bg-[#fafafa] p-4 text-[10px]">
-    <div className="mb-3 flex gap-1"><i className="h-2 w-2 rounded-full bg-[var(--faint)]" /><i className="h-2 w-2 rounded-full bg-[var(--soft)]" /><i className="h-2 w-2 rounded-full bg-[var(--soft)]" /></div>
-    {id === "wildlife" ? (<div className="grid h-[78%] grid-rows-[minmax(0,1fr)_68px] gap-2"><div className="relative overflow-hidden rounded-xl border border-[var(--line)] bg-[#08343d]">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/projects/wildlife-dashboard.png" alt="Wildlife safety system dashboard" className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-105" /><div className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2 py-1 text-[9px] font-semibold text-[var(--ink)]">AI risk prediction</div></div><div className="grid grid-cols-3 gap-2 text-center"><div className="grid place-items-center rounded-lg bg-[var(--soft)]"><b className="text-sm">99.7%</b><span className="text-[8px] text-[var(--mute)]">Test accuracy</span></div><div className="grid place-items-center rounded-lg bg-[var(--soft)]"><b className="text-sm">7-day</b><span className="text-[8px] text-[var(--mute)]">Risk forecast</span></div><div className="grid place-items-center rounded-lg bg-[var(--soft)]"><b className="text-sm">24/7</b><span className="text-[8px] text-[var(--mute)]">Early warning</span></div></div></div>)
-      : (<div className="grid gap-2"><div className="rounded-lg bg-white p-3 shadow-[inset_0_0_0_1px_var(--line)]">Username</div><div className="rounded-lg bg-white p-3 shadow-[inset_0_0_0_1px_var(--line)]">Password</div><div className="rounded-full bg-[var(--ink)] p-3 text-center text-white">Login</div></div>)}
-    <p className="mt-3 text-center text-[var(--mute)]">Illustrative UI</p>
-  </div>);
+const CICD_VIEWS = [
+  { key: "runs", label: "Failed runs", badge: "Live KPI & PR sync", src: "/projects/cicd-dashboard.png", bg: "bg-[#0b1020]", fit: "object-contain p-1", alt: "CI/CD AI Log Analyzer dashboard showing failed runs, merged PR rate, token usage, and estimated cost" },
+  { key: "diff", label: "Diff & Merge", badge: "Side-by-side auto-fix", src: "/projects/cicd-diff-drawer.png", bg: "bg-[#0b1020]", fit: "object-contain p-1", alt: "CI/CD Diff Drawer showing Gemini root cause analysis, side-by-side Python fix, and Merge/Close/Re-analyze controls" },
+  { key: "mail", label: "Email alert", badge: "Instant SMTP report", src: "/projects/cicd-email-alert.png", bg: "bg-white", fit: "object-cover object-top", alt: "Automated HTML failure alert email showing root cause, suggested fix, unified code patch, and one-click Review & Merge PR button" },
+] as const;
+
+function Mini({ id, onZoom }: { id: string; onZoom?: (src: string, alt: string, light?: boolean) => void }) {
+  const [tab, setTab] = useState(0);
+  const view = CICD_VIEWS[tab];
+  return (
+    <div aria-label={id === "gaming" ? "Illustrative UI" : "Product UI preview"} className="card mx-auto flex w-full max-w-[350px] flex-col overflow-hidden bg-[#fafafa] p-3.5 text-[10px]">
+      <div className="mb-2.5 flex items-center justify-between gap-2">
+        <div className="flex gap-1"><i className="h-2 w-2 rounded-full bg-[var(--faint)]" /><i className="h-2 w-2 rounded-full bg-[var(--soft)]" /><i className="h-2 w-2 rounded-full bg-[var(--soft)]" /></div>
+        {id === "cicd" && (
+          <div className="flex gap-0.5 rounded-full bg-[var(--soft)] p-0.5" role="tablist" aria-label="Dashboard views">
+            {CICD_VIEWS.map((v, idx) => (
+              <button key={v.key} type="button" role="tab" aria-selected={tab === idx} onClick={e => { e.stopPropagation(); setTab(idx); }}
+                className={`rounded-full px-2 py-0.5 text-[8.5px] font-semibold transition-colors ${tab === idx ? "bg-[var(--ink)] text-white" : "text-[var(--mute)] hover:text-[var(--ink)]"}`}>
+                {v.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      {id === "cicd" ? (
+        <div className="grid gap-2">
+          <button type="button" onClick={e => { e.stopPropagation(); onZoom?.(view.src, view.alt, view.key === "mail"); }} aria-label={`Expand ${view.label} screenshot`}
+            className={`group relative h-[148px] w-full overflow-hidden rounded-xl border border-[var(--line)] ${view.bg} text-left sm:h-[164px]`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img key={view.src} src={view.src} alt={view.alt} className={`h-full w-full ${view.fit} transition-transform duration-700 group-hover:scale-[1.03]`} />
+            <span className="absolute bottom-1.5 left-1.5 rounded-full bg-white/95 px-2 py-0.5 text-[8.5px] font-semibold text-[var(--ink)] shadow-sm">{view.badge}</span>
+            <span className="absolute right-1.5 top-1.5 rounded-full bg-black/65 px-2 py-0.5 text-[8px] font-medium text-white/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">Click to zoom</span>
+          </button>
+          <div className="grid h-[52px] grid-cols-3 gap-1.5 text-center">
+            <div className="grid place-items-center rounded-lg bg-[var(--soft)] px-1"><b className="text-xs">Auto-PR</b><span className="text-[7.5px] text-[var(--mute)]">Guarded branches</span></div>
+            <div className="grid place-items-center rounded-lg bg-[var(--soft)] px-1"><b className="text-xs">Multi-LLM</b><span className="text-[7.5px] text-[var(--mute)]">Cost routing</span></div>
+            <div className="grid place-items-center rounded-lg bg-[var(--soft)] px-1"><b className="text-xs">Alerts</b><span className="text-[7.5px] text-[var(--mute)]">Email patch + UI</span></div>
+          </div>
+        </div>
+      ) : id === "wildlife" ? (
+        <div className="grid gap-2">
+          <button type="button" onClick={e => { e.stopPropagation(); onZoom?.("/projects/wildlife-dashboard.png", "Wildlife safety system dashboard"); }} aria-label="Expand Wildlife dashboard screenshot"
+            className="group relative h-[148px] w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[#08343d] text-left sm:h-[164px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/projects/wildlife-dashboard.png" alt="Wildlife safety system dashboard" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+            <span className="absolute bottom-1.5 left-1.5 rounded-full bg-white/95 px-2 py-0.5 text-[8.5px] font-semibold text-[var(--ink)]">AI risk prediction</span>
+          </button>
+          <div className="grid h-[52px] grid-cols-3 gap-1.5 text-center">
+            <div className="grid place-items-center rounded-lg bg-[var(--soft)] px-1"><b className="text-xs">99.7%</b><span className="text-[7.5px] text-[var(--mute)]">Test accuracy</span></div>
+            <div className="grid place-items-center rounded-lg bg-[var(--soft)] px-1"><b className="text-xs">7-day</b><span className="text-[7.5px] text-[var(--mute)]">Risk forecast</span></div>
+            <div className="grid place-items-center rounded-lg bg-[var(--soft)] px-1"><b className="text-xs">24/7</b><span className="text-[7.5px] text-[var(--mute)]">Early warning</span></div>
+          </div>
+        </div>
+      ) : (
+        <div className="grid gap-2">
+          <div className="rounded-lg bg-white p-2.5 shadow-[inset_0_0_0_1px_var(--line)]">Username</div>
+          <div className="rounded-lg bg-white p-2.5 shadow-[inset_0_0_0_1px_var(--line)]">Password</div>
+          <div className="rounded-full bg-[var(--ink)] p-2.5 text-center text-white">Login</div>
+        </div>
+      )}
+      <p className="mt-2.5 text-center text-[9px] text-[var(--mute)]">{id === "gaming" ? "Illustrative UI" : "Product UI preview"}</p>
+    </div>
+  );
+}
 export function Work() {
   const [open, setOpen] = useState(0);
+  const [zoom, setZoom] = useState<{ src: string; alt: string; light?: boolean } | null>(null);
+  useEffect(() => {
+    if (!zoom) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setZoom(null); };
+    addEventListener("keydown", onKey); return () => removeEventListener("keydown", onKey);
+  }, [zoom]);
   return (
     <section id="work" className="sec"><div className="wrap">
       <Head n="03" label="Selected work" em="built.">Things I’ve</Head>
-      <div className="flex flex-col gap-3 lg:min-h-[560px] lg:flex-row">
+      <div className="flex flex-col gap-3 lg:min-h-[500px] lg:flex-row">
         {PROJECTS.map((p, i) => { const o = open === i; return (
           <article key={p.id} tabIndex={0} aria-expanded={o} onMouseEnter={() => setOpen(i)} onFocus={() => setOpen(i)} onClick={() => setOpen(i)}
             className="card relative overflow-hidden transition-[flex] duration-[900ms] [transition-timing-function:var(--ease)]" style={{ flex: o ? 8 : 1 }}>
             {!o && <div className="flex h-16 items-center gap-4 px-6 lg:h-full lg:flex-col lg:py-6"><span className="font-[var(--font-mono)] text-xs">{p.index}</span><span className="font-semibold lg:[writing-mode:vertical-rl]">{p.title}</span><span aria-hidden className="ml-auto text-2xl transition-transform hover:rotate-90 lg:ml-0 lg:mt-auto">+</span></div>}
-            {o && <div className="grid min-h-full gap-6 p-6 md:grid-cols-[1.2fr_1fr] md:p-10">
+            {o && <div className="grid min-h-full items-center gap-6 p-6 md:grid-cols-[1.45fr_minmax(240px,.85fr)] md:p-10">
               <div className="flex flex-col"><p className="tag">{p.index} — {p.kicker}</p><h3 className="text-3xl font-bold tracking-[-.04em] md:text-5xl">{p.title}</h3><p className="mt-3 text-[var(--ink-2)]">{p.description}</p>
                 <ul className="mt-5 grid gap-x-6 gap-y-1.5 text-sm text-[var(--ink-2)] sm:grid-cols-2">{p.features.map(f => <li key={f}>— {f}</li>)}</ul>
                 <div className="mt-5 flex flex-wrap gap-2">{p.tech.map(t => { const s = SKILLS.find(k => k.name === t); return <span key={t} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs shadow-[inset_0_0_0_1px_var(--line)]"><TechLogo logo={s?.logo} name={t} size={14} />{t}</span>; })}</div>
-                {p.link && <a className="project-link mt-8 self-start" href={p.link} target="_blank" rel="noreferrer"><span>{p.linkLabel}</span><span className="project-link-icon" aria-hidden><svg viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="M5 11 11 5M5.5 5H11v5.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span></a>}</div>
-              <div className="hidden min-h-[240px] md:block [animation:wipe_1s_var(--ease)]"><Mini id={p.id} /></div>
+                {p.links.length > 0 && (
+                  <div className="mt-7 flex flex-wrap gap-3">
+                    {p.links.map(l => (
+                      <a key={l.href} onClick={e => e.stopPropagation()} className={`project-link ${l.primary ? "" : "project-link-alt"}`} href={l.href} target="_blank" rel="noreferrer">
+                        <span>{l.label}</span>
+                        <span className="project-link-icon" aria-hidden><svg viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="M5 11 11 5M5.5 5H11v5.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                      </a>
+                    ))}
+                  </div>
+                )}</div>
+              <div className={`[animation:wipe_1s_var(--ease)] ${p.id === "gaming" ? "hidden md:block" : "block"}`}><Mini id={p.id} onZoom={(src, alt, light) => setZoom({ src, alt, light })} /></div>
             </div>}
           </article>); })}
       </div>
+      {zoom && (
+        <div role="dialog" aria-modal="true" aria-label="Project screenshot preview" onClick={() => setZoom(null)}
+          className="fixed inset-0 z-50 grid place-items-center bg-black/75 p-4 backdrop-blur-sm md:p-10">
+          <div onClick={e => e.stopPropagation()} className={`relative max-h-[76svh] w-full max-w-4xl overflow-hidden rounded-3xl border p-2 shadow-2xl md:p-3 ${zoom.light ? "border-black/10 bg-white" : "border-white/15 bg-[#0b1020]"}`}>
+            <button type="button" onClick={() => setZoom(null)} aria-label="Close preview"
+              className={`absolute right-4 top-4 z-10 grid h-8 w-8 place-items-center rounded-full text-xs font-bold shadow ${zoom.light ? "bg-[var(--ink)] text-white" : "bg-white/90 text-[var(--ink)] hover:bg-white"}`}>✕</button>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={zoom.src} alt={zoom.alt} className="max-h-[70svh] w-full rounded-2xl object-contain" />
+          </div>
+        </div>
+      )}
       <style>{`@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}`}</style>
     </div></section>
   );
